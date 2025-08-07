@@ -1,0 +1,87 @@
+{% extends "menu.html" %}
+{% block title %}Consultorio{% endblock %}
+{% block body %}
+
+<div class="bloque">
+  <div>  
+     <h3> Control de Consultorios Disponibles</h3>
+       <p>Administra los espacios físicos del consultorio. Asigna y gestiona los consultorios según la disponibilidad y necesidad médica.</p>           
+      </div>    
+</div> 
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3>{% if consultorio_a_editar %}Editar Consultorio{% else %}Agregar un Nuevo Consultorio{% endif %}</h3>
+        </div>
+        <div class="card-body">
+           
+            <form action="{{ url_for('consultorios') }}" method="POST">
+                
+                {% if consultorio_a_editar %}
+                    <input type="hidden" name="_action" value="update">
+                {% endif %}
+
+                <div class="form-group mb-2">
+                    <label for="numero">Número del Consultorio</label>
+                  
+                    <input type="number" class="form-control" name="numero" value="{{ consultorio_a_editar['ConNumero'] if consultorio_a_editar else '' }}" required {% if consultorio_a_editar %}readonly{% endif %}>
+                </div>
+                <div class="form-group mb-3">
+                    <label for="nombre">Nombre o Especialidad</label>
+                    <input type="text" class="form-control" name="nombre" value="{{ consultorio_a_editar['ConNombre'] if consultorio_a_editar else '' }}" required>
+                </div>
+
+             
+                {% if consultorio_a_editar %}
+                    <button type="submit" class="btn btn-success">Actualizar</button>
+                    <a href="{{ url_for('consultorios') }}" class="btn btn-secondary">Cancelar</a>
+                {% else %}
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
+    <hr>
+    
+    <h3>Consultorios Registrados</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Número</th>
+                <th>Nombre</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for consultorio in consultorios %}
+            <tr>
+                <td>{{ consultorio['ConNumero'] }}</td>
+                <td>{{ consultorio['ConNombre'] }}</td>
+                <td>
+                    
+                    <a href="{{ url_for('consultorios', action='edit', id=consultorio['ConNumero']) }}" class="btn btn-warning btn-sm">Editar</a>
+                    
+                    <form action="{{ url_for('consultorios') }}" method="POST" style="display:inline;">
+                        <input type="hidden" name="_action" value="delete">
+                        <input type="hidden" name="numero" value="{{ consultorio['ConNumero'] }}">
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro de que deseas eliminar este consultorio?')">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

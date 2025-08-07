@@ -1,0 +1,121 @@
+{% extends "menu.html" %}
+{% block title %}Registrar Pacientes{% endblock %}
+{% block body %}
+
+<div class="bloque">
+    <div>  
+        <h3>Registro y Control de Pacientes</h3>
+        <p>Administra fácilmente la información personal y médica de cada paciente. Lleva un historial organizado y siempre disponible.</p>           
+    </div>    
+</div> 
+
+<!-- Mensajes Flash -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="card mb-4">
+    <div class="card-header">
+       
+        <h3>{% if paciente_a_editar %}Editar Paciente{% else %}Agregar un Nuevo Paciente{% endif %}</h3>
+    </div>
+    <div class="card-body">
+       
+        <form action="{{ url_for('pacientes') }}" method="POST">
+            
+          
+            {% if paciente_a_editar %}
+                <input type="hidden" name="_action" value="update">
+              
+                <input type="hidden" name="identificacion" value="{{ paciente_a_editar['PacIdentificacion'] }}">
+            {% endif %}
+
+            <div class="form-group mb-2">
+                <label for="identificacion">Identificación</label>
+               
+                <input type="tel" class="form-control" name="identificacion" value="{{ paciente_a_editar['PacIdentificacion'] if paciente_a_editar else '' }}" 
+                       required {% if paciente_a_editar %}readonly{% endif %}>
+            </div>
+            <div class="form-group mb-2">
+                <label for="nombre">Nombres</label>
+                <input type="text" class="form-control" name="nombre" value="{{ paciente_a_editar['PacNombres'] if paciente_a_editar else '' }}" required>
+            </div>
+            <div class="form-group mb-3">
+                <label for="apellidos">Apellidos</label>
+                <input type="text" class="form-control" name="apellidos" value="{{ paciente_a_editar['PacApellidos'] if paciente_a_editar else '' }}" required>
+            </div>
+            <div class="form-group mb-2">
+                <label for="fecha_nacimiento">Fecha de nacimiento</label>
+               
+                <input type="date" class="form-control" name="fecha_nacimiento" value="{{ paciente_a_editar['PacFechaNacimiento'] | string | replace(' 00:00:00 GMT', '') if paciente_a_editar else '' }}" required>
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Sexo</label>
+                <div class="form-check">
+                    
+                    <input class="form-check-input" type="radio" name="sexo" id="sexoM" value="M" {% if not paciente_a_editar or paciente_a_editar['PacSexo'] == 'M' %}checked{% endif %}>
+                    <label class="form-check-label" for="sexoM">Masculino</label>
+                </div>
+                <div class="form-check">
+               
+                    <input class="form-check-input" type="radio" name="sexo" id="sexoF" value="F" {% if paciente_a_editar and paciente_a_editar['PacSexo'] == 'F' %}checked{% endif %}>
+                    <label class="form-check-label" for="sexoF">Femenino</label>
+                </div>
+            </div>
+          
+            
+            {% if paciente_a_editar %}
+                <button type="submit" class="btn btn-success">Actualizar</button>
+                <a href="{{ url_for('pacientes') }}" class="btn btn-secondary">Cancelar</a>
+            {% else %}
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+<hr>
+<h3>Pacientes Registrados</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Identificación</th>
+            <th>Nombre</th>
+            <th>Apellidos</th>
+            <th>Fecha de Nacimiento</th>
+            <th>Sexo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for paciente in pacientes %}
+        <tr>
+            <td>{{ paciente['PacIdentificacion'] }}</td>
+            <td>{{ paciente['PacNombres'] }}</td>
+            <td>{{ paciente['PacApellidos'] }}</td>
+            <td>{{ paciente['PacFechaNacimiento'] }}</td>
+            <td>{{ paciente['PacSexo'] }}</td>
+            <td>
+                
+                <a href="{{ url_for('pacientes', action='edit', id=paciente['PacIdentificacion']) }}" class="btn btn-warning btn-sm">Editar</a>
+                
+         
+                <form action="{{ url_for('pacientes') }}" method="POST" style="display:inline;">
+                    <input type="hidden" name="_action" value="delete">
+                    <input type="hidden" name="identificacion" value="{{ paciente['PacIdentificacion'] }}">
+                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro de que deseas eliminar a este paciente?')">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

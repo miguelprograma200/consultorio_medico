@@ -1,0 +1,122 @@
+{% extends "menu.html" %}
+{% block title %}Tratamientos{% endblock %}
+{% block body %}
+
+<div class="bloque">
+  <div>  
+     <h3>Gestión de Tratamientos</h3>
+       <p>Asigna y da seguimiento a los tratamientos de cada paciente. Mantén un registro detallado de cada procedimiento.</p>           
+      </div>    
+</div> 
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3>{% if tratamiento_a_editar %}Editar Tratamiento{% else %}Asignar Nuevo Tratamiento{% endif %}</h3>
+        </div>
+        <div class="card-body">
+            <form action="{{ url_for('tratamientos') }}" method="POST">
+                
+                {% if tratamiento_a_editar %}
+                    <input type="hidden" name="_action" value="update">
+                {% endif %}
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label class="form-label">Número de Tratamiento (ID)</label>
+                            <input type="number" class="form-control" name="numero" value="{{ tratamiento_a_editar['TraNumero'] if tratamiento_a_editar else '' }}" required {% if tratamiento_a_editar %}readonly{% endif %}>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">Paciente</label>
+                            <select class="form-select" name="paciente" required>
+                                <option value="" disabled>Seleccione un paciente...</option>
+                                {% for paciente in pacientes %}
+                                    <option value="{{ paciente['PacIdentificacion'] }}" {% if tratamiento_a_editar and tratamiento_a_editar['TraPaciente'] == paciente['PacIdentificacion'] %}selected{% endif %}>
+                                        {{ paciente['PacNombres'] }} {{ paciente['PacApellidos'] }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                         <div class="form-group mb-3">
+                            <label class="form-label">Descripción</label>
+                            <textarea class="form-control" name="descripcion" rows="3" required>{{ tratamiento_a_editar['Descripcion'] if tratamiento_a_editar else '' }}</textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label class="form-label">Fecha Asignado</label>
+                            <input type="date" class="form-control" name="fecha_asignado" value="{{ tratamiento_a_editar['TraFechaAsignado'] | string | replace(' 00:00:00 GMT', '') if tratamiento_a_editar else '' }}" required>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">Fecha de Inicio</label>
+                            <input type="date" class="form-control" name="fecha_inicio" value="{{ tratamiento_a_editar['TraFechaInicio'] | string | replace(' 00:00:00 GMT', '') if tratamiento_a_editar else '' }}" required>
+                        </div>
+                         <div class="form-group mb-3">
+                            <label class="form-label">Duración (Temporal)</label>
+                            <input type="text" class="form-control" name="temporal" value="{{ tratamiento_a_editar['TraTemporal'] if tratamiento_a_editar else '' }}" placeholder="Ej: 3 meses, 2 semanas..." required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="form-label">Observaciones</label>
+                    <textarea class="form-control" name="observaciones" rows="3">{{ tratamiento_a_editar['TraObservaciones'] if tratamiento_a_editar else '' }}</textarea>
+                </div>
+                
+                {% if tratamiento_a_editar %}
+                    <button type="submit" class="btn btn-success">Actualizar Tratamiento</button>
+                    <a href="{{ url_for('tratamientos') }}" class="btn btn-secondary">Cancelar</a>
+                {% else %}
+                    <button type="submit" class="btn btn-primary">Guardar Tratamiento</button>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
+    <hr>
+    
+    <h3>Tratamientos Registrados</h3>
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Paciente (ID)</th>
+                <th>Descripción</th>
+                <th>Fecha Inicio</th>
+                <th>Duración</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tratamiento in tratamientos %}
+            <tr>
+                <td>{{ tratamiento['TraNumero'] }}</td>
+                <td>{{ tratamiento['TraPaciente'] }}</td>
+                <td>{{ tratamiento['Descripcion'] }}</td>
+                <td>{{ tratamiento['TraFechaInicio'] }}</td>
+                <td>{{ tratamiento['TraTemporal'] }}</td>
+                <td>
+                    <a href="{{ url_for('tratamientos', action='edit', id=tratamiento['TraNumero']) }}" class="btn btn-warning btn-sm">Editar</a>
+                    
+                    <form action="{{ url_for('tratamientos') }}" method="POST" style="display:inline;">
+                        <input type="hidden" name="_action" value="delete">
+                        <input type="hidden" name="numero" value="{{ tratamiento['TraNumero'] }}">
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro de que deseas eliminar este tratamiento?')">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

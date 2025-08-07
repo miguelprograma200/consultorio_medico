@@ -1,0 +1,113 @@
+{% extends "menu.html" %}
+{% block title %}Inicio{% endblock %}
+{% block body %}
+
+<div class="containerr">
+     
+    <a href="{{url_for('citas')}}">Comenzar</a>
+
+    <img class="my_cover"src=" {{url_for('static', filename='images/banner.png')}} " alt="">
+</div>
+
+<hr>
+
+<div class="bloque">
+  <div>  
+     <h3> Tu Consultorio, Bajo Control</h3>
+       <p>Gestiona todos los aspectos del consultorio en un solo sistema.
+          Accede de forma rápida y segura a la información que necesitas.</p>           
+      </div>    
+  </div> 
+
+<hr>
+
+<div class="containe">
+    <div class="card">
+      <img src=" {{url_for('static', filename='images/foto1.png')}}" alt="Edificios altos">
+    </div>
+    <div class="card">
+      <img src="{{url_for('static', filename='images/foto3.png')}}" alt="Persona señalando laptop">
+    </div>
+    <div class="card">
+      <img src="{{url_for('static', filename='images/foto2.png')}}" alt="Personas conversando">
+    </div>
+  </div>
+
+<P class="parrafo"><br> El sistema incluye módulos para pacientes, médicos, citas, tratamientos y consultorios.
+Diseñado para simplificar la administración médica.</P>
+
+
+
+<div class="accordion accordion-flush" id="accordionFlushExample">
+
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+        Citas
+      </button>
+    </h2>
+    <div id="flush-collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+      <div class="accordion-body"> En este módulo puedes programar, editar o cancelar citas médicas.
+              Selecciona al paciente, médico, consultorio y la fecha/hora correspondiente. 
+              El sistema evitará que se agenden dos citas al mismo tiempo para el mismo consultorio o médico.</div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+        Pacientes
+      </button>
+    </h2>
+    <div id="flush-collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+      <div class="accordion-body">Aquí puedes registrar a los pacientes que asisten al consultorio.
+       Se almacena su información personal como nombres, apellidos, documento, teléfono, dirección y correo.
+        Esta información se utiliza para agendar citas y asignar tratamientos.</div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+          Médicos
+      </button>
+    </h2>
+    <div id="flush-collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+      <div class="accordion-body">Este módulo permite registrar a los profesionales de la salud que atienden en el consultorio.
+               Se pueden guardar sus nombres, especialidades, contacto y el consultorio donde trabajan.
+                También se utiliza esta información para 
+               asignarlos a citas y tratamientos.</div>
+    </div>
+  </div>
+
+
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour">
+          Consultorios
+      </button>
+    </h2>
+    <div id="flush-collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+      <div class="accordion-body">Permite registrar y administrar los
+            consultorios físicos del centro médico.
+           Se guarda el número de consultorio, su ubicación (piso, sala) y su disponibilidad.
+           Al programar una cita, el sistema toma en cuenta los consultorios disponibles.</div>
+    </div>
+  </div>
+
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFive" aria-expanded="false" aria-controls="flush-collapseFive">
+          Tratamientos
+      </button>
+    </h2>
+    <div id="flush-collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+      <div class="accordion-body">En este apartado se registran los
+          tratamientos indicados por los médicos a cada paciente.
+          Puedes asignar un tratamiento con su descripción, fecha de inicio y fecha de finalización.
+          También puedes llevar el historial de cada paciente para hacer seguimiento.</div>
+    </div>
+  </div>
+  
+</div>
+ 
+{% endblock %}

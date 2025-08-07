@@ -1,0 +1,161 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+ /* imagen tipo banner */
+.my_cover{
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+}
+
+.containerr{
+  width: 100%;
+  height: 500px;
+  position: relative;
+}
+
+.containerr a {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgb(13, 160, 240);
+  color: white;
+  text-decoration: none;
+  padding: 12px;
+  font-size: 26px;
+  border-radius: 10px;
+}
+/* fin de imgagen tipo banner */
+
+
+ /* menu de navegacion */
+header {  
+  width: 100%;
+  padding: 40px;
+  color: white;
+  text-align: center;
+  background: #112d4e;
+}
+
+nav ul {
+  background: #164884;
+  text-align: center;
+  list-style: none;
+  overflow: hidden;
+
+}
+
+ul li {
+  display: inline-block;
+  padding: 20px;
+  transition: all ease-in-out 250ms;
+}
+
+ul li:hover {
+  background: #112d4e;
+}
+
+ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.hide {
+  padding: 16px;
+  font-size: 22px;
+  background: #112d4e;
+  color: white;
+  cursor: pointer;
+  display: none;
+}
+
+@media (max-width: 768px) {
+  ul li {
+    width: 100%;
+    padding: 15px;
+    text-align: left;
+  }
+
+.hide {
+ display: block;
+}
+
+nav ul {
+    display: none;
+}
+}  /* menu de navegacion */
+
+
+/* galeria de imagenes */
+.containe {
+  display: flex;
+  gap: 30px;
+  padding: 20px;
+  margin: 30px;
+}
+
+.card {
+  flex: 1;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/*galeria de imagenes */
+
+
+/* pie de la pagina */
+footer {
+    background-color: #164884;
+    color: #e6f2e6;
+    text-align: center;
+    padding: 15px 20px;
+    font-size: 14px;
+    border-top: 3px solid #e6f2e6;
+    margin-top: 40px;
+}
+
+footer a {
+    color: #e6f2e6;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #f4fdf5;
+    text-decoration: underline;
+}
+/* fin de  pie de pagina */
+
+
+/* parrafo de texto */
+.parrafo {
+   line-height: 1.6;
+   font-size: 18px;
+   text-align: justify;
+   line-height: 1.7;
+   font-size: 18px;
+   text-align: center;
+   color:#164884 ;
+}
+/* parrafo de texto */
+
+
+/* bloque de texto */
+.bloque{
+    background-color: #164884;
+    color: #f4fdf5;
+    padding: 1%;
+    text-align: center;
+}
+/*bloque de texto
